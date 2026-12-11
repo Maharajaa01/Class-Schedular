@@ -4,4 +4,7 @@
 *.swp
 tags
 node_modules
-__pycache__
+__pycache__# frontend build output (produced by `bench build --app bb_schedular`)
+bb_schedular/public/schedule/
+bb_schedular/www/schedule.html
+bb_schedular/www/schedule_sw.js

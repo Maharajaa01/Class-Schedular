@@ -247,3 +247,23 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# BB Schedule PWA --------------------------------------------------------------------------
+
+after_install = "bb_schedular.setup.install.after_install"
+after_migrate = "bb_schedular.setup.install.after_migrate"
+
+website_route_rules = [
+	{"from_route": "/schedule/<path:app_path>", "to_route": "schedule"},
+]
+
+after_request = ["bb_schedular.http.after_request"]
+
+add_to_apps_screen = [
+	{
+		"name": "bb_schedular",
+		"logo": "/assets/bb_schedular/schedule/icons/icon-192.png",
+		"title": "BB Schedule",
+		"route": "/schedule",
+	}
+]

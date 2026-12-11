@@ -1,0 +1,140 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-11 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "day",
+  "from_time",
+  "to_time",
+  "subject",
+  "staff",
+  "staff_name",
+  "activity",
+  "column_break_1",
+  "lessons",
+  "test_portion",
+  "homework",
+  "completed_portion",
+  "excellent_portion",
+  "test",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "day",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Day",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "from_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "From",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "to_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "To",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "subject",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Subject",
+   "options": "School Subject",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "staff",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Staff",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "staff.employee_name",
+   "fieldname": "staff_name",
+   "fieldtype": "Data",
+   "label": "Staff Name",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "description": "e.g. Test + Class, 1M Study + Test",
+   "fieldname": "activity",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Activity"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Syllabus Lesson IDs, comma separated (set from the Schedule app)",
+   "fieldname": "lessons",
+   "fieldtype": "Small Text",
+   "label": "Lessons"
+  },
+  {
+   "fieldname": "test_portion",
+   "fieldtype": "Small Text",
+   "label": "Test Portion"
+  },
+  {
+   "columns": 2,
+   "fieldname": "homework",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "HW - Homework Portion"
+  },
+  {
+   "fieldname": "completed_portion",
+   "fieldtype": "Small Text",
+   "label": "Com - Completed Portion"
+  },
+  {
+   "fieldname": "excellent_portion",
+   "fieldtype": "Small Text",
+   "label": "Ex - Excellent Portion"
+  },
+  {
+   "fieldname": "test",
+   "fieldtype": "Small Text",
+   "label": "Test - Test / Revision"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "issingle": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-11 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Bb Schedular",
+ "name": "Weekly Plan Slot",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

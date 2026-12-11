@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "name": "bb_schedular",
+  "description": "BB Schedule - Vue PWA for teacher timetables and syllabus progress (frontend lives in ./frontend)",
+  "scripts": {
+    "postinstall": "cd frontend && npm ci --no-audit --no-fund",
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build"
+  }
+}

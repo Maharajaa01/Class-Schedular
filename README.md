@@ -1,33 +1,50 @@
-### Bb Schedular
+### BB Schedule (bb_schedular)
 
-This App Is Used For Teacher Shedula what are the lesson completed so far 
+Teacher timetable and syllabus tracker for BB Academy: a mobile-first Vue 3 PWA served at
+**`/schedule`** on the ERP site, signing in with the same ERP users.
 
-### Installation
+**Teachers** (any user linked to an Active Employee) see:
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+- **Today**: their classes in time order with Now / Next, the batch (standard, batch, gender),
+  activity, the lesson planned, the Test Portion / HW / Com / Ex / Test lines, and how much of the
+  subject is still pending for that batch. **Mark class** records Completed / Partly done /
+  Not taken and ticks the portions finished, which updates syllabus progress.
+- **My week**: their Mon–Sun timetable.
+- **Syllabus progress**: per batch and subject, lessons and portions done vs pending, with the
+  next lesson and recent class records.
+- **Weekly chart**: the whole standard's week, laid out like the printed chart.
+
+**Schedule Managers** (role `Schedule Manager`, or System Manager) also get:
+
+- **Weekly planner**: edit each batch's Mon–Sun plan (time, subject, teacher, activity, lessons,
+  portion lines); add a class to several days at once, copy a day, copy a week to other batches,
+  and start a new term plan from a date. Teacher double-booking and overlapping classes are refused.
+- **Daily overview**: every class of a day, who takes it, and which ones ended without being marked.
+- **Syllabus**: lessons and portions per standard and subject (paste a whole chapter list at once).
+- **Batches & subjects**: standards, batches (Girls / Boys / Mixed) and subject colours.
+
+#### Data model
+
+`School Standard`, `School Subject`, `School Batch`, `Syllabus Lesson` (+ `Syllabus Portion` rows),
+`Weekly Plan` (+ `Weekly Plan Slot` rows), `Class Log` (one per class per date) and
+`Syllabus Progress` (one per batch and lesson: the portions done).
+
+#### Build and deploy
 
 ```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch develop
-bench install-app bb_schedular
+cd apps/bb_schedular/frontend && npm ci && npm run build   # writes public/schedule + www/schedule.html
+bench --site bbacademy-erp.dreamtechsolution.com execute bb_schedular.setup.install.sync
+bench --site bbacademy-erp.dreamtechsolution.com clear-cache
+# reload gunicorn so the new hooks (route rules, headers) are picked up
 ```
 
-### Contributing
-
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+`frontend/` is a Vite + Tailwind app; `npm run dev` proxies the API to the local bench (port 8086).
+`npm run icons` redraws the app icons. An end-to-end API check that rolls itself back:
 
 ```bash
-cd apps/bb_schedular
-pre-commit install
+bench --site <site> console   # then: import bb_schedular.tests.flow_check as f; f.run()
 ```
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
-
-- ruff
-- eslint
-- prettier
-- pyupgrade
-
-### License
+#### License
 
 mit
