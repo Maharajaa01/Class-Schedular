@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "creation": "2026-12-11 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tuition_section",
+  "tuition_site_url",
+  "api_key",
+  "api_secret",
+  "column_break_conn",
+  "timeout",
+  "help_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "tuition_section",
+   "fieldtype": "Section Break",
+   "label": "BB Academy (tuition site)"
+  },
+  {
+   "fieldname": "tuition_site_url",
+   "fieldtype": "Data",
+   "label": "Tuition Site URL",
+   "default": "https://bbacademy.dreamtechsolution.com",
+   "reqd": 1
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Data",
+   "label": "API Key"
+  },
+  {
+   "fieldname": "api_secret",
+   "fieldtype": "Password",
+   "label": "API Secret"
+  },
+  {
+   "fieldname": "column_break_conn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "timeout",
+   "fieldtype": "Int",
+   "label": "Timeout (seconds)",
+   "default": "30"
+  },
+  {
+   "fieldname": "help_html",
+   "fieldtype": "HTML",
+   "options": "<p>This app keeps no copy of standards, subjects, batches, lessons or portions: it reads them from BB Academy (<code>bb_tution_management.schedule_api.get_masters</code>), cached for 10 minutes. Create an API key for a user on the tuition site who can read Standard, Subject, Lesson, Portion, Batch and Student (User &rarr; Settings &rarr; API Access &rarr; Generate Keys) and paste it here. Not needed once both apps are on the same site.</p>"
+  }
+ ],
+ "istable": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-11 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Bb Schedular",
+ "name": "Schedule Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "role": "Schedule Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

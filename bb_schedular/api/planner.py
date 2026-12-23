@@ -4,7 +4,7 @@ import frappe
 from frappe.utils import cint, getdate, today
 
 from bb_schedular.constants import WEEKDAYS
-from bb_schedular.services import plans, progress
+from bb_schedular.services import plans, progress, tuition
 from bb_schedular.utils import hhmm, parse_json, require_manager, require_staff_or_manager, split_ids
 
 SLOT_INPUT = (
@@ -59,16 +59,18 @@ def current_plan_name(batch: str, on=None) -> str | None:
 	return rows[0].name if rows else None
 
 
+def _with_planned(batches: list, standard: str) -> list:
+	"""BB Academy's batches plus any batch that still has an active plan but no students now."""
+	known = {b.name for b in batches}
+	extra = frappe.get_all("Weekly Plan", filters={"standard": standard, "is_active": 1}, pluck="batch", distinct=True)
+	return [*batches, *(frappe._dict(tuition.batch_info(x)) for x in extra if x not in known)]
+
+
 @frappe.whitelist(methods=["GET"])
 def get_board(standard: str, date: str | None = None) -> dict:
 	"""Every batch of a standard with its current plan: the familiar printed weekly chart."""
 	require_staff_or_manager()
-	batches = frappe.get_all(
-		"School Batch",
-		filters={"standard": standard, "is_active": 1},
-		fields=["name", "batch_title", "batch_name", "gender", "standard"],
-		order_by="sort_order asc, batch_name asc, gender asc",
-	)
+	batches = _with_planned(tuition.batches(standard), standard)
 	out = []
 	for b in batches:
 		name = current_plan_name(b.name, date)
@@ -79,9 +81,7 @@ def get_board(standard: str, date: str | None = None) -> dict:
 @frappe.whitelist(methods=["GET"])
 def get_plan(batch: str, plan: str | None = None) -> dict:
 	require_staff_or_manager()
-	b = frappe.db.get_value("School Batch", batch, ["name", "batch_title", "standard", "gender", "batch_name"], as_dict=True)
-	if not b:
-		frappe.throw("Batch not found.", frappe.DoesNotExistError)
+	b = frappe._dict(tuition.batch_info(batch))
 	name = plan or current_plan_name(batch)
 	history = frappe.get_all(
 		"Weekly Plan",

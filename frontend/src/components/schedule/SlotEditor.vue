@@ -12,7 +12,7 @@ import { useMasters } from "@/stores/masters"
  * Add or edit one class in a weekly plan. A new class can be added to several days at once
  * (the same period every day is common); editing changes only that one slot.
  */
-const props = defineProps<{ open: boolean; slot: Slot | null; day: string; lessons: Lesson[] }>()
+const props = defineProps<{ open: boolean; slot: Slot | null; day: string; lessons: Lesson[]; standard?: string | null }>()
 const emit = defineEmits<{ close: []; save: [slots: Slot[]]; remove: [] }>()
 const masters = useMasters()
 
@@ -50,6 +50,16 @@ watch(
 	{ immediate: true },
 )
 
+// only the subjects this batch's standard studies (plus the slot's own, if it was set before)
+const subjects = computed(() => {
+	const list = masters.subjectsFor(props.standard)
+	const current = form.value.subject
+	if (current && !list.some((s) => s.name === current)) {
+		const s = masters.subjects.find((x) => x.name === current)
+		if (s) return [...list, s]
+	}
+	return list
+})
 const subjectLessons = computed(() => props.lessons.filter((l) => l.subject === form.value.subject))
 function toggleLesson(id: string) {
 	const set = new Set(form.value.lessons)
@@ -116,7 +126,7 @@ function submit() {
 				<p class="label">Subject</p>
 				<div class="flex flex-wrap gap-1.5">
 					<button
-						v-for="s in masters.activeSubjects"
+						v-for="s in subjects"
 						:key="s.name"
 						type="button"
 						class="chip min-h-9 px-3 text-xs ring-1"
@@ -146,7 +156,7 @@ function submit() {
 
 			<div v-if="form.subject">
 				<p class="label">Lessons to cover</p>
-				<p v-if="!subjectLessons.length" class="text-2xs text-ink-400">No syllabus for {{ form.subject }} yet. Add it under Syllabus to track progress.</p>
+				<p v-if="!subjectLessons.length" class="text-2xs text-ink-400">No lessons for {{ form.subject }} in BB Academy yet. Add them there to track progress.</p>
 				<div v-else class="flex max-h-40 flex-wrap gap-1.5 overflow-y-auto">
 					<button
 						v-for="l in subjectLessons"

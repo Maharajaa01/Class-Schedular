@@ -11,12 +11,14 @@ from bb_schedular.constants import ROLE_SCHEDULE_MANAGER
 
 APP = "bb_schedular"
 
-DEFAULT_SUBJECTS = (
-	("Tamil", "TAM", "violet"),
-	("English", "ENG", "teal"),
-	("Maths", "MAT", "pink"),
-	("Science", "SCI", "sky"),
-	("Social", "SOC", "lime"),
+# Masters this app used to keep a copy of; they are read from BB Academy now.
+REMOVED_DOCTYPES = (
+	"School Standard Subject",
+	"Syllabus Portion",
+	"Syllabus Lesson",
+	"School Batch",
+	"School Subject",
+	"School Standard",
 )
 
 
@@ -40,12 +42,16 @@ def sync():
 def setup():
 	if not frappe.db.exists("Role", ROLE_SCHEDULE_MANAGER):
 		frappe.get_doc({"doctype": "Role", "role_name": ROLE_SCHEDULE_MANAGER, "desk_access": 1}).insert(ignore_permissions=True)
-	for i, (name, short, color) in enumerate(DEFAULT_SUBJECTS, 1):
-		if not frappe.db.exists("School Subject", name):
-			frappe.get_doc(
-				{"doctype": "School Subject", "subject_name": name, "short_name": short, "color": color, "sort_order": i}
-			).insert(ignore_permissions=True)
+	remove_copied_masters()
 	create_indexes()
+
+
+def remove_copied_masters():
+	for doctype in REMOVED_DOCTYPES:
+		if frappe.db.exists("DocType", doctype) and frappe.db.get_value("DocType", doctype, "module") == "Bb Schedular":
+			frappe.delete_doc("DocType", doctype, force=True, ignore_permissions=True)
+		if not frappe.db.exists("DocType", doctype) and frappe.db.table_exists(doctype):
+			frappe.db.sql_ddl(f"drop table `tab{doctype}`")
 
 
 def create_indexes():
@@ -53,6 +59,5 @@ def create_indexes():
 		("Class Log", ["date", "slot"]),
 		("Syllabus Progress", ["batch", "lesson"]),
 		("Weekly Plan Slot", ["staff", "day"]),
-		("Syllabus Lesson", ["standard", "subject"]),
 	):
 		frappe.db.add_index(doctype, fields)

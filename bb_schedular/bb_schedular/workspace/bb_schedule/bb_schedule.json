@@ -1,7 +1,7 @@
 {
  "charts": [],
- "content": "[{\"id\": \"sc_hdr0\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>APP</b></span>\", \"col\": 12}}, {\"id\": \"sc_sc0_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open Schedule App\", \"col\": 3}}, {\"id\": \"sc_sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sc_hdr1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>PLANNING</b></span>\", \"col\": 12}}, {\"id\": \"sc_sc1_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Weekly Plan\", \"col\": 3}}, {\"id\": \"sc_sc1_1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Class Log\", \"col\": 3}}, {\"id\": \"sc_sc1_2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Syllabus Progress\", \"col\": 3}}, {\"id\": \"sc_sp2\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sc_hdr2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>SYLLABUS</b></span>\", \"col\": 12}}, {\"id\": \"sc_sc2_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Syllabus Lesson\", \"col\": 3}}, {\"id\": \"sc_sp3\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sc_hdr3\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>SETUP</b></span>\", \"col\": 12}}, {\"id\": \"sc_sc3_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"School Standard\", \"col\": 3}}, {\"id\": \"sc_sc3_1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"School Batch\", \"col\": 3}}, {\"id\": \"sc_sc3_2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"School Subject\", \"col\": 3}}]",
- "creation": "2026-12-11 00:00:00.000000",
+ "content": "[{\"id\": \"sc_hdr0\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>APP</b></span>\", \"col\": 12}}, {\"id\": \"sc_sc0_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open Schedule App\", \"col\": 3}}, {\"id\": \"sc_sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sc_hdr1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>PLANNING</b></span>\", \"col\": 12}}, {\"id\": \"sc_sc1_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Weekly Plan\", \"col\": 3}}, {\"id\": \"sc_sc1_1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Class Log\", \"col\": 3}}, {\"id\": \"sc_sc1_2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Syllabus Progress\", \"col\": 3}}, {\"id\": \"sc_sp2\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sc_hdr3\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>SETUP</b></span>\", \"col\": 12}}, {\"id\": \"sc_sc3_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Schedule Settings\", \"col\": 3}}]",
+ "creation": "2026-12-11 15:37:31.385959",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -13,7 +13,7 @@
  "is_hidden": 0,
  "label": "BB Schedule",
  "links": [],
- "modified": "2026-12-11 00:00:00.000000",
+ "modified": "2026-12-11 20:00:00",
  "modified_by": "Administrator",
  "module": "Bb Schedular",
  "name": "BB Schedule",
@@ -27,66 +27,40 @@
  "shortcuts": [
   {
    "color": "Purple",
+   "doc_view": "",
    "label": "Open Schedule App",
    "type": "URL",
-   "doc_view": "",
    "url": "/schedule"
   },
   {
    "color": "Grey",
+   "doc_view": "List",
    "label": "Weekly Plan",
-   "type": "DocType",
-   "doc_view": "List",
    "link_to": "Weekly Plan",
-   "stats_filter": "[]"
+   "stats_filter": "[]",
+   "type": "DocType"
   },
   {
    "color": "Grey",
+   "doc_view": "List",
    "label": "Class Log",
-   "type": "DocType",
-   "doc_view": "List",
    "link_to": "Class Log",
-   "stats_filter": "[]"
+   "stats_filter": "[]",
+   "type": "DocType"
   },
   {
    "color": "Grey",
+   "doc_view": "List",
    "label": "Syllabus Progress",
-   "type": "DocType",
-   "doc_view": "List",
    "link_to": "Syllabus Progress",
-   "stats_filter": "[]"
+   "stats_filter": "[]",
+   "type": "DocType"
   },
   {
-   "color": "Grey",
-   "label": "Syllabus Lesson",
-   "type": "DocType",
    "doc_view": "List",
-   "link_to": "Syllabus Lesson",
-   "stats_filter": "[]"
-  },
-  {
-   "color": "Grey",
-   "label": "School Standard",
-   "type": "DocType",
-   "doc_view": "List",
-   "link_to": "School Standard",
-   "stats_filter": "[]"
-  },
-  {
-   "color": "Grey",
-   "label": "School Batch",
-   "type": "DocType",
-   "doc_view": "List",
-   "link_to": "School Batch",
-   "stats_filter": "[]"
-  },
-  {
-   "color": "Grey",
-   "label": "School Subject",
-   "type": "DocType",
-   "doc_view": "List",
-   "link_to": "School Subject",
-   "stats_filter": "[]"
+   "label": "Schedule Settings",
+   "link_to": "Schedule Settings",
+   "type": "DocType"
   }
  ],
  "title": "BB Schedule"

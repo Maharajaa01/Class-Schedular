@@ -44,9 +44,7 @@ const anyPlans = computed(() => data.value?.batches.some((b) => b.plan))
 		</div>
 
 		<div v-if="!masters.activeStandards.length" class="panel">
-			<EmptyState title="No standards yet" :body="session.isManager ? 'Start by adding a standard (e.g. 10th Std) and its batches.' : 'The weekly plan has not been set up yet.'">
-				<RouterLink v-if="session.isManager" to="/setup" class="font-semibold text-plum-600 hover:underline">Open setup</RouterLink>
-			</EmptyState>
+			<EmptyState title="No standards" body="Standards come from BB Academy; none is active there." />
 		</div>
 		<template v-else>
 			<TabBar v-model="standard" :tabs="masters.activeStandards.map((s) => ({ key: s.name, label: s.name }))" class="print:hidden" />
@@ -56,9 +54,7 @@ const anyPlans = computed(() => data.value?.batches.some((b) => b.plan))
 			</div>
 			<ErrorState v-else-if="error" :message="error" @retry="load" />
 			<div v-else-if="data && !data.batches.length" class="panel">
-				<EmptyState :title="`No batches in ${standard}`" body="Add batches (with Girls / Boys) for this standard first.">
-					<RouterLink v-if="session.isManager" to="/setup" class="font-semibold text-plum-600 hover:underline">Add batches</RouterLink>
-				</EmptyState>
+				<EmptyState :title="`No batches in ${standard}`" body="A batch appears once BB Academy has active students in it (standard, batch and gender)." />
 			</div>
 			<template v-else-if="data">
 				<!-- printed-chart header (print and desktop) -->

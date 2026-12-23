@@ -20,12 +20,29 @@ Teacher timetable and syllabus tracker for BB Academy: a mobile-first Vue 3 PWA 
   portion lines); add a class to several days at once, copy a day, copy a week to other batches,
   and start a new term plan from a date. Teacher double-booking and overlapping classes are refused.
 - **Daily overview**: every class of a day, who takes it, and which ones ended without being marked.
-- **Syllabus**: lessons and portions per standard and subject (paste a whole chapter list at once).
-- **Batches & subjects**: standards, batches (Girls / Boys / Mixed) and subject colours.
+- **Syllabus**: lessons and portions per standard and subject, as BB Academy has them.
+- **Batches & subjects**: standards, batches and subjects, as BB Academy has them (read-only).
+
+#### Masters come from BB Academy
+
+This app stores **no** standards, subjects, batches, lessons or portions. They are read live from
+the tuition site (bbacademy.dreamtechsolution.com, app `bb_tution_management`) through
+`bb_tution_management.schedule_api.get_masters`, cached for 10 minutes (a last good copy is used
+if the tuition site is down). **Reload** under *Batches & subjects* reads them again at once.
+
+- A **batch** is a standard + BB Academy batch + gender that has active students, keyed
+  `STANDARD|BATCH|GENDER` (e.g. `10TH|II|Girls`).
+- A standard's **subjects** are its `Subject.standard_applicable` entries plus subjects with lessons for it.
+- A lesson's **portions** are the portions that subject uses in BB Academy performance records.
+
+Connect it once: on the tuition site generate an API key for a user who can read Standard,
+Subject, Lesson, Portion, Batch and Student, and enter it in **Schedule Settings**
+(`/app/schedule-settings`). When both apps are installed on one site no key is needed: the data
+is read directly.
 
 #### Data model
 
-`School Standard`, `School Subject`, `School Batch`, `Syllabus Lesson` (+ `Syllabus Portion` rows),
+`Schedule Settings` (connection to BB Academy),
 `Weekly Plan` (+ `Weekly Plan Slot` rows), `Class Log` (one per class per date) and
 `Syllabus Progress` (one per batch and lesson: the portions done).
 

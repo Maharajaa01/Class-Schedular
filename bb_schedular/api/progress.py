@@ -3,7 +3,7 @@
 import frappe
 from frappe.utils import getdate, today
 
-from bb_schedular.services import progress
+from bb_schedular.services import progress, tuition
 from bb_schedular.utils import hhmm, parse_json, require_staff_or_manager
 
 
@@ -27,14 +27,12 @@ def _can_edit(ctx, batch: str, subject: str) -> bool:
 
 
 def _batches(names=None, standard=None) -> list:
-	filters = {"is_active": 1}
-	if names is not None:
-		filters["name"] = ("in", list(names) or [""])
-	if standard:
-		filters["standard"] = standard
-	return frappe.get_all(
-		"School Batch", filters=filters, fields=["name", "batch_title", "standard", "gender", "sort_order"], order_by="standard asc, sort_order asc, batch_name asc"
-	)
+	"""BB Academy batches; batches named explicitly are always returned (even with no students now)."""
+	rows = tuition.batches(standard)
+	if names is None:
+		return rows
+	known = {b.name: b for b in rows}
+	return [known.get(n) or frappe._dict(tuition.batch_info(n), sort_order=0) for n in names]
 
 
 @frappe.whitelist(methods=["GET"])
@@ -43,11 +41,7 @@ def get_overview(scope: str = "mine", standard: str | None = None) -> dict:
 	ctx = require_staff_or_manager()
 	if scope == "all" and ctx.manager:
 		batches = _batches(standard=standard)
-		subject_rows = frappe.get_all("Syllabus Lesson", fields=["standard", "subject"], distinct=True)
-		subjects_by_std: dict[str, set] = {}
-		for r in subject_rows:
-			subjects_by_std.setdefault(r.standard, set()).add(r.subject)
-		pairs = {(b.name, s) for b in batches for s in subjects_by_std.get(b.standard, ())}
+		pairs = {(b.name, s) for b in batches for s in tuition.subjects_of(b.standard) if tuition.lessons_for(b.standard, s)}
 	else:
 		pairs = _my_pairs(ctx.employee.name) if ctx.employee else set()
 		batches = _batches({b for b, _ in pairs})
@@ -73,7 +67,7 @@ def get_overview(scope: str = "mine", standard: str | None = None) -> dict:
 				"standard": b.standard,
 				"gender": b.gender,
 				"subject": subject,
-				"sort": (b.standard, b.sort_order or 0, b.batch_title, subject),
+				"sort": (b.sort_order or 10**6, b.batch_title, subject),
 				"next_lesson": {"lesson_no": nxt[0]["lesson_no"], "title": nxt[0]["title"], "pending": nxt[1]["portions_total"] - nxt[1]["portions_done"]} if nxt else None,
 				**progress.summarize(lessons, states),
 			}
@@ -85,9 +79,7 @@ def get_overview(scope: str = "mine", standard: str | None = None) -> dict:
 @frappe.whitelist(methods=["GET"])
 def get_detail(batch: str, subject: str) -> dict:
 	ctx = require_staff_or_manager()
-	b = frappe.db.get_value("School Batch", batch, ["name", "batch_title", "standard", "gender"], as_dict=True)
-	if not b:
-		frappe.throw("Batch not found.", frappe.DoesNotExistError)
+	b = frappe._dict(tuition.batch_info(batch))
 	can_edit = _can_edit(ctx, batch, subject)
 	if not can_edit and not ctx.manager and not ctx.employee:
 		frappe.throw("Not permitted.", frappe.PermissionError)

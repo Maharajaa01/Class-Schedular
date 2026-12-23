@@ -34,16 +34,10 @@ export const getProgressDetail = (batch: string, subject: string) => call<Progre
 export const saveLessonProgress = (batch: string, lesson: string, done_portions: string[], lesson_completed?: boolean) =>
 	call<LessonWithState>("progress.save_lesson", { batch, lesson, done_portions, lesson_completed }, post)
 
-// setup
+// masters: read live from BB Academy
 export const getMasters = () => call<Masters>("setup.get_masters")
-export const saveStandard = (args: Record<string, unknown>) => call<string>("setup.save_standard", args, post)
-export const saveSubject = (args: Record<string, unknown>) => call<string>("setup.save_subject", args, post)
-export const saveBatch = (args: Record<string, unknown>) => call<string>("setup.save_batch", args, post)
-export const deleteMaster = (doctype: string, name: string) => call<null>("setup.delete_master", { doctype, name }, post)
+export const refreshMasters = () => call<Masters>("setup.refresh_masters", {}, post)
 export const getLessons = (standard: string, subject: string) => call<Lesson[]>("setup.get_lessons", { standard, subject })
-export const saveLesson = (args: { name?: string; standard: string; subject: string; lesson_no: number; title: string; portions: { id?: string; title: string }[]; planned_periods?: number }) =>
-	call<Lesson>("setup.save_lesson", args, post)
-export const bulkAddLessons = (standard: string, subject: string, text: string) => call<Lesson[]>("setup.bulk_add_lessons", { standard, subject, text }, post)
 
 // planner
 export const getBoard = (standard: string) => call<BoardData>("planner.get_board", { standard })

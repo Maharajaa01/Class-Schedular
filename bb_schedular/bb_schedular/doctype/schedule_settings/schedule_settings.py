@@ -4,5 +4,5 @@
 from frappe.model.document import Document
 
 
-class SchoolStandard(Document):
+class ScheduleSettings(Document):
 	pass

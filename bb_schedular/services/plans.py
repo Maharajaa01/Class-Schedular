@@ -9,6 +9,7 @@ import frappe
 from frappe.utils import getdate
 
 from bb_schedular.constants import WEEKDAYS
+from bb_schedular.services import tuition
 from bb_schedular.utils import hhmm, minutes, split_ids, weekday
 
 FAR_FUTURE = getdate("2999-12-31")
@@ -22,7 +23,10 @@ def validate_plan(doc):
 	if doc.effective_to and getdate(doc.effective_to) < getdate(doc.effective_from):
 		frappe.throw("Effective To cannot be before Effective From.")
 
+	taught = set(tuition.subjects_of(doc.standard))
 	for i, slot in enumerate(doc.slots, 1):
+		if taught and slot.subject not in taught:
+			frappe.throw(f"Row {i}: {slot.subject} is not a subject of {doc.standard} in BB Academy.")
 		if slot.day not in WEEKDAYS:
 			frappe.throw(f"Row {i}: choose a day.")
 		if minutes(slot.from_time) >= minutes(slot.to_time):

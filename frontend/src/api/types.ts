@@ -149,8 +149,11 @@ export interface ProgressDetail {
 export interface Standard {
 	name: string
 	standard_name: string
+	group?: string | null
 	sort_order: number
 	is_active: number
+	/** subjects taught in this standard (BB Academy); pickers offer only these */
+	subjects: string[]
 }
 export interface Subject {
 	name: string
@@ -168,6 +171,8 @@ export interface Batch {
 	gender: string
 	sort_order: number
 	is_active: number
+	/** active students in this batch on BB Academy */
+	students?: number
 }
 export interface StaffMember {
 	name: string

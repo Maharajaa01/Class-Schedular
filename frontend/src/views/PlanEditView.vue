@@ -263,7 +263,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload))
 			</div>
 		</template>
 
-		<SlotEditor :open="editorOpen" :slot="editing" :day="day" :lessons="data?.lessons ?? []" @close="editorOpen = false" @save="onSave" @remove="onRemove" />
+		<SlotEditor :open="editorOpen" :slot="editing" :day="day" :lessons="data?.lessons ?? []" :standard="data?.batch.standard" @close="editorOpen = false" @save="onSave" @remove="onRemove" />
 
 		<SheetDialog :open="copyDayOpen" :title="`Copy ${day} to…`" @close="copyDayOpen = false">
 			<p class="mb-3 text-xs text-ink-500">The chosen days' classes are replaced with {{ day }}'s {{ daySlots.length }} classes.</p>

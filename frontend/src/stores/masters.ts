@@ -16,6 +16,14 @@ export const useMasters = defineStore("masters", {
 		activeSubjects: (s) => (s.data?.subjects ?? []).filter((x) => x.is_active),
 		batches: (s) => s.data?.batches ?? [],
 		staff: (s) => s.data?.staff ?? [],
+		/** Active subjects taught in ``standard`` (all active subjects if the standard has none listed). */
+		subjectsFor: (s) => (standard?: string | null) => {
+			const active = (s.data?.subjects ?? []).filter((x) => x.is_active)
+			const std = (s.data?.standards ?? []).find((x) => x.name === standard)
+			if (!std?.subjects?.length) return active
+			const taught = new Set(std.subjects)
+			return active.filter((x) => taught.has(x.name))
+		},
 	},
 	actions: {
 		async load(force = false): Promise<Masters> {

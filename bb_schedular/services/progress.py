@@ -1,6 +1,7 @@
 """Syllabus progress per batch.
 
-One Syllabus Progress row per (batch, lesson) holds the IDs of the lesson's portions that are done.
+One Syllabus Progress row per (batch, lesson) holds the names of the lesson's portions that are done.
+Lessons and portions come from BB Academy (services.tuition).
 A lesson with portions is Completed when all of them are done; a lesson without portions is
 marked Completed as a whole. "Pending" counts always come from these rows and the current syllabus,
 so adding a portion to a lesson later simply makes it pending again for every batch.
@@ -10,48 +11,15 @@ import frappe
 from frappe.utils import today
 
 from bb_schedular.constants import LessonStatus
+from bb_schedular.services import tuition
 from bb_schedular.utils import parse_json
 
 
 def lessons_for(standard: str, subject: str | None = None, names=None) -> list[dict]:
-	filters = {}
+	"""Lessons (with portions) from BB Academy: by standard (and subject), or by lesson ids."""
 	if names is not None:
-		if not names:
-			return []
-		filters["name"] = ("in", list(names))
-	else:
-		filters["standard"] = standard
-		if subject:
-			filters["subject"] = subject
-	lessons = frappe.get_all(
-		"Syllabus Lesson",
-		filters=filters,
-		fields=["name", "standard", "subject", "lesson_no", "lesson_title", "planned_periods"],
-		order_by="subject asc, lesson_no asc",
-	)
-	if not lessons:
-		return []
-	portions = frappe.get_all(
-		"Syllabus Portion",
-		filters={"parenttype": "Syllabus Lesson", "parent": ("in", [x.name for x in lessons])},
-		fields=["name", "parent", "portion_title", "idx"],
-		order_by="idx asc",
-	)
-	by_lesson: dict[str, list] = {}
-	for p in portions:
-		by_lesson.setdefault(p.parent, []).append({"id": p.name, "title": p.portion_title})
-	return [
-		{
-			"id": x.name,
-			"standard": x.standard,
-			"subject": x.subject,
-			"lesson_no": x.lesson_no,
-			"title": x.lesson_title,
-			"planned_periods": x.planned_periods or 0,
-			"portions": by_lesson.get(x.name, []),
-		}
-		for x in lessons
-	]
+		return list(tuition.lessons_by_id(names).values())
+	return tuition.lessons_for(standard, subject)
 
 
 def progress_rows(batches, lesson_ids=None) -> dict[tuple, frappe._dict]:
@@ -133,6 +101,7 @@ def save_lesson_progress(batch: str, lesson: dict, done_ids, staff: str | None, 
 	if not name:
 		doc.batch = batch
 		doc.lesson = lesson["id"]
+	doc.subject = lesson["subject"]
 	was_completed = doc.status == LessonStatus.COMPLETED
 	doc.completed_portions = frappe.as_json(done)
 	doc.status = status

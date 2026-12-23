@@ -3,7 +3,7 @@
 import frappe
 from frappe.utils import getdate, today
 
-from bb_schedular.services import plans
+from bb_schedular.services import plans, tuition
 from bb_schedular.utils import require_manager, weekday
 
 
@@ -13,7 +13,9 @@ def get_day(date: str | None = None, standard: str | None = None) -> dict:
 	date = getdate(date or today())
 	batches = None
 	if standard:
-		batches = frappe.get_all("School Batch", filters={"standard": standard}, pluck="name") or [""]
+		batches = [b.name for b in tuition.batches(standard)]
+		batches += frappe.get_all("Weekly Plan", filters={"standard": standard}, pluck="batch", distinct=True)
+		batches = list(set(batches)) or [""]
 	slots = plans.slots_on(date, batches=batches)
 	logs = {
 		r.slot: r
